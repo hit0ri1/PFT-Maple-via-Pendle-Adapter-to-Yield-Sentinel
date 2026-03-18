@@ -1,0 +1,230 @@
+2026-03-18T13:02:45Z [INFO    ] pf.sentinel.pendle - [Pendle:USD.AI] Live OK — lp=10.54% fixed=7.13% underlying=6.47% pendle=3.80% amm_liq=$15966K tvl_est=$43651K
+2026-03-18T13:02:45Z [INFO    ] pf.sentinel.pendle - [Pendle:USD.AI] lp=10.54% fixed=7.13% prem=+3.41% pendle=3.80% underlying=6.47% amm_liq=$15966K dtm=210.6d
+2026-03-18T13:02:45Z [INFO    ] pf.sentinel.pendle - [Pendle:Maple] Live OK — lp=4.49% fixed=4.65% underlying=4.33% pendle=0.11% amm_liq=$242K tvl_est=$1199K
+2026-03-18T13:02:45Z [INFO    ] pf.sentinel.pendle - [Pendle:Maple] lp=4.49% fixed=4.65% prem=-0.16% pendle=0.11% underlying=4.33% amm_liq=$242K dtm=7.6d !! FLOOR BREACH
+
+========================================================================
+  POST FIAT YIELD SENTINEL — MULTI-POOL REPORT
+  LIVE DATA FROM API
+========================================================================
+  Produced    : 2026-03-18T10:02:45.739327+00:00
+  Overall     : CRITICAL
+  Pools       : 2
+  Alerts fired: 2
+  Total pos.  : $15,905
+
+  ────────────────────────────────────────────────────────────────────
+  POOL: USD AI sUSDai Oct-2026
+  Protocol  : USD.AI  |  Chain: 42161  |  Position: $13,900
+  API       : https://api-v2.pendle.finance/core/v1/42161/markets/0xcbf629c8d396b1261f81f55175afa010e94787d8
+  Updated   : 2026-03-18T10:01:00.000Z
+
+  APY Breakdown:
+    My APY (LP)        :  10.5401%
+    Fixed APY          :   7.1296%  ← exit threshold
+    LP premium/deficit :  +3.4106%
+    → Underlying       :   6.4680%
+    → Swap Fee         :   0.1749%
+    → PENDLE           :   3.8048%
+    Max Boosted        :  16.2474%
+
+  TVL:
+    Estimated (float.) : $    43,650,560
+    Conservative (×.92): $    40,158,516
+    AMM Liquidity      : $    15,966,315
+
+  Maturity  : 2026-10-15  (210.6 days)
+
+  Threshold Signals:
+    Floor breached?    : False
+    PENDLE drift       : -0.7%
+    Underlying drift   : +14.3%
+
+  ✓  No alerts — HOLD
+
+  ────────────────────────────────────────────────────────────────────
+  POOL: Maple syrupUSDC Mar-2026
+  Protocol  : Maple  |  Chain: 1  |  Position: $2,005
+  API       : https://api-v2.pendle.finance/core/v1/1/markets/0xb327ead785574789bf4f7ef32bcdeae9513983d1
+  Updated   : 2026-03-18T10:01:00.000Z
+
+  APY Breakdown:
+    My APY (LP)        :   4.4860%
+    Fixed APY          :   4.6503%  ← exit threshold
+    LP premium/deficit :  -0.1643%
+    → Underlying       :   4.3267%
+    → Swap Fee         :   0.0001%
+    → PENDLE           :   0.1108%
+    Max Boosted        :   4.6521%
+
+  TVL:
+    Estimated (float.) : $     1,198,681
+    Conservative (×.92): $     1,102,787
+    AMM Liquidity      : $       242,206
+
+  Maturity  : 2026-03-26  (7.6 days)
+
+  Threshold Signals:
+    Floor breached?    : True
+    PENDLE drift       : +0.7%
+    Underlying drift   : -6.2%
+
+  !! ALERTS FIRED: FIXED_APY_FLOOR_BREACH, MATURITY_COUNTDOWN
+
+     [CRITICAL] FIXED_APY_FLOOR_BREACH
+     LP APY (4.49%) fell below Fixed APY (4.65%). LP is now worse than holding PT. Action: convert LP → PT to lock fixed rate, or exit to alternatives.
+
+     [WARNING] MATURITY_COUNTDOWN
+     Pool matures in 7.6 days (2026-03-26). Begin exit planning: PT redeems 1:1 at maturity. LP holders must unwind position — check AMM liquidity before exit.
+
+────────────────────────────────────────────────────────────────────────
+  FULL JSON PAYLOAD (API → parser → threshold engine → unified output)
+────────────────────────────────────────────────────────────────────────
+{
+  "schema": "pf-sentinel-run-v1",
+  "produced_at": "2026-03-18T10:02:45.739327+00:00",
+  "overall_severity": "CRITICAL",
+  "pools_monitored": 2,
+  "alerts_total": 2,
+  "total_position_usd": 15905.0,
+  "pools": [
+    {
+      "pool_name": "USD AI sUSDai Oct-2026",
+      "protocol": "USD.AI",
+      "chain_id": 42161,
+      "is_stale": false,
+      "position_usd": 13900.0,
+      "apy": {
+        "lp_apy": 10.540146214935426,
+        "pendle_fixed_apy": 7.1296,
+        "lp_over_fixed": 3.4106,
+        "underlying_apy": 6.468,
+        "swap_fee_apy": 0.1749,
+        "pendle_emission": 3.8048,
+        "max_boosted": 16.2474
+      },
+      "tvl": {
+        "estimated": 43650560.0,
+        "conservative": 40158516.0,
+        "amm_liquidity": 15966315.0
+      },
+      "maturity": {
+        "date": "2026-10-15",
+        "days_to_maturity": 210.6
+      },
+      "threshold_signals": {
+        "floor_breached": false,
+        "pendle_drift_pct": -0.66,
+        "underlying_drift_pct": 14.28
+      },
+      "changes_24h": {
+        "lp_apy": -2.1345,
+        "pendle": -2.8298,
+        "underlying": -1.025,
+        "amm_liq": 1.7512
+      },
+      "alerts_fired": [],
+      "alert_payloads": [],
+      "api_endpoint": "https://api-v2.pendle.finance/core/v1/42161/markets/0xcbf629c8d396b1261f81f55175afa010e94787d8",
+      "data_updated": "2026-03-18T10:01:00.000Z"
+    },
+    {
+      "pool_name": "Maple syrupUSDC Mar-2026",
+      "protocol": "Maple",
+      "chain_id": 1,
+      "is_stale": false,
+      "position_usd": 2005.0,
+      "apy": {
+        "lp_apy": 4.485978966322712,
+        "pendle_fixed_apy": 4.6503,
+        "lp_over_fixed": -0.1643,
+        "underlying_apy": 4.3267,
+        "swap_fee_apy": 0.0001,
+        "pendle_emission": 0.1108,
+        "max_boosted": 4.6521
+      },
+      "tvl": {
+        "estimated": 1198681.0,
+        "conservative": 1102787.0,
+        "amm_liquidity": 242206.0
+      },
+      "maturity": {
+        "date": "2026-03-26",
+        "days_to_maturity": 7.6
+      },
+      "threshold_signals": {
+        "floor_breached": true,
+        "pendle_drift_pct": 0.69,
+        "underlying_drift_pct": -6.15
+      },
+      "changes_24h": {
+        "lp_apy": -0.391,
+        "pendle": -1.1414,
+        "underlying": -0.3678,
+        "amm_liq": 0.0304
+      },
+      "alerts_fired": [
+        "FIXED_APY_FLOOR_BREACH",
+        "MATURITY_COUNTDOWN"
+      ],
+      "alert_payloads": [
+        {
+          "signal_id": "e31b2c13-2b92-4081-8d8f-ecbe5fb17db7",
+          "schema_version": "pf-signal-v1",
+          "signal_type": "FIXED_APY_FLOOR_BREACH",
+          "severity": "CRITICAL",
+          "protocol": "Pendle",
+          "pool_id": "0xb327ead785574789bf4f7ef32bcdeae9513983d1",
+          "pool_name": "Maple syrupUSDC Mar-2026",
+          "metric_name": "lp_apy_vs_pendle_fixed_apy",
+          "current_value": 4.486,
+          "threshold_value": 4.6503,
+          "baseline_value": 4.82,
+          "drift_pct": -3.53,
+          "position_usd": 2005.0,
+          "maturity_iso": "2026-03-26T00:00:00+00:00",
+          "days_to_maturity": 7.581415055844907,
+          "timestamp": "2026-03-18T10:02:45.739180+00:00",
+          "recommended_action": "LP APY (4.49%) fell below Fixed APY (4.65%). LP is now worse than holding PT. Action: convert LP \u2192 PT to lock fixed rate, or exit to alternatives.",
+          "is_stale_data": false,
+          "metadata": {
+            "lp_apy": 4.485978966322712,
+            "pendle_fixed_apy": 4.6503,
+            "lp_over_fixed": -0.1643,
+            "protocol": "Maple",
+            "chain_id": 1
+          }
+        },
+        {
+          "signal_id": "5f14eeca-0ff3-460d-ab5d-b4ee3ba20d3b",
+          "schema_version": "pf-signal-v1",
+          "signal_type": "MATURITY_COUNTDOWN",
+          "severity": "WARNING",
+          "protocol": "Pendle",
+          "pool_id": "0xb327ead785574789bf4f7ef32bcdeae9513983d1",
+          "pool_name": "Maple syrupUSDC Mar-2026",
+          "metric_name": "days_to_maturity",
+          "current_value": 7.5814,
+          "threshold_value": 14.0,
+          "baseline_value": 365.0,
+          "drift_pct": -45.85,
+          "position_usd": 2005.0,
+          "maturity_iso": "2026-03-26T00:00:00+00:00",
+          "days_to_maturity": 7.581415055451389,
+          "timestamp": "2026-03-18T10:02:45.739210+00:00",
+          "recommended_action": "Pool matures in 7.6 days (2026-03-26). Begin exit planning: PT redeems 1:1 at maturity. LP holders must unwind position \u2014 check AMM liquidity before exit.",
+          "is_stale_data": false,
+          "metadata": {
+            "days_to_maturity": 7.581415055671297,
+            "maturity_date": "2026-03-26T00:00:00+00:00",
+            "protocol": "Maple",
+            "amm_liquidity": 242206.31861215777
+          }
+        }
+      ],
+      "api_endpoint": "https://api-v2.pendle.finance/core/v1/1/markets/0xb327ead785574789bf4f7ef32bcdeae9513983d1",
+      "data_updated": "2026-03-18T10:01:00.000Z"
+    }
+  ]
+}
+========================================================================
